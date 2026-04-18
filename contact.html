@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 — Neo-Smith</title>
+    <link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner"><a href="index.html" class="nav-logo"><div class="nav-logo-grid"><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div></div>Neo-Smith</a><ul class="nav-links" id="navLinks"><li><a href="product.html">产品</a></li><li><a href="about.html">关于我们</a></li><li><a href="pricing.html">定价</a></li><li><a href="demo.html">演示</a></li><li><a href="contact.html" class="active">联系</a></li><li><a href="demo.html" class="primary-btn">立即体验</a></li></ul><button class="nav-mobile-toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button></div></nav>
+
+<section class="hero" style="padding-top:120px;"><h1 style="font-size:clamp(36px,5vw,60px);font-weight:800;letter-spacing:-1.5px;max-width:600px;margin:0 auto 16px;">联系我们</h1><p class="hero-subtitle">无论您是在为团队探索 Neo-Smith 还是准备企业级部署——我们期待您的来信。</p></section>
+
+<section class="section">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;max-width:1000px;margin:0 auto;align-items:start;">
+
+        <!-- 表单 -->
+        <div>
+            <h2 style="font-size:22px;font-weight:800;margin-bottom:8px;color:var(--text-dark);">发送消息</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:32px;">我们通常在 1 个工作日内回复。</p>
+            <form onsubmit="handleSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">名 *</label>
+                        <input type="text" class="form-input" placeholder="David" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">姓 *</label>
+                        <input type="text" class="form-input" placeholder="Jiang" required>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label">工作邮箱 *</label>
+                        <input type="email" class="form-input" placeholder="david@yourcompany.com" required>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label">公司</label>
+                        <input type="text" class="form-input" placeholder="您的公司名称">
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label">我感兴趣的是 *</label>
+                        <select class="form-select" required>
+                            <option value="">请选择...</option>
+                            <option>开始使用 Neo-Smith（个人或小团队）</option>
+                            <option>与 Neo-Smith 一起成长（中型团队）</option>
+                            <option>企业级部署（100+ 智能体）</option>
+                            <option>自定义集成或 API</option>
+                            <option>合作或经销商机会</option>
+                            <option>媒体或新闻咨询</option>
+                            <option>其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label">团队规模</label>
+                        <select class="form-select">
+                            <option value="">请选择规模...</option>
+                            <option>只有我</option>
+                            <option>2-10 人</option>
+                            <option>11-50 人</option>
+                            <option>51-200 人</option>
+                            <option>201-1000 人</option>
+                            <option>1000+ 人</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label">留言 *</label>
+                        <textarea class="form-textarea" placeholder="告诉我们您的用例、当前的 AI 设置或任何问题..." required></textarea>
+                    </div>
+                    <div class="form-group full">
+                        <div class="form-check">
+                            <input type="checkbox" id="consent">
+                            <label for="consent">我同意 Neo-Smith 的 <a href="#" style="color:var(--primary);text-decoration:underline;">隐私政策</a>，并同意接收有关 Neo-Smith 产品和服务的联系。</label>
+                        </div>
+                    </div>
+                    <div class="form-group full">
+                        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;" id="submitBtn">发送消息</button>
+                    </div>
+                </div>
+            </form>
+            <div id="formSuccess" style="display:none;background:var(--green-100);border:1px solid var(--green-200);border-radius:var(--radius-lg);padding:24px;text-align:center;margin-top:24px;">
+                <div style="font-size:32px;margin-bottom:12px;">谢谢！</div>
+                <p style="font-size:15px;color:var(--green-800);">您的消息已发送。我们将在 1 个工作日内回复您。</p>
+            </div>
+        </div>
+
+        <!-- 联系信息 -->
+        <div>
+            <h2 style="font-size:22px;font-weight:800;margin-bottom:24px;color:var(--text-dark);">其他联系方式</h2>
+
+            <div style="display:flex;flex-direction:column;gap:24px;">
+                <div style="background:var(--bg-section);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;">
+                    <div style="font-weight:700;font-size:15px;color:var(--text-dark);margin-bottom:8px;">销售咨询</div>
+                    <p style="font-size:14px;color:var(--text-muted);margin-bottom:12px;">定价、演示和企业咨询。</p>
+                    <a href="mailto:sales@neo-smith.ai" style="font-size:14px;font-weight:600;color:var(--primary);">sales@neo-smith.ai</a>
+                </div>
+
+                <div style="background:var(--bg-section);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;">
+                    <div style="font-weight:700;font-size:15px;color:var(--text-dark);margin-bottom:8px;">技术支持</div>
+                    <p style="font-size:14px;color:var(--text-muted);margin-bottom:12px;">账户问题、集成和 API 咨询。</p>
+                    <a href="mailto:support@neo-smith.ai" style="font-size:14px;font-weight:600;color:var(--primary);">support@neo-smith.ai</a>
+                </div>
+
+                <div style="background:var(--bg-section);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;">
+                    <div style="font-weight:700;font-size:15px;color:var(--text-dark);margin-bottom:8px;">媒体与新闻</div>
+                    <p style="font-size:14px;color:var(--text-muted);margin-bottom:12px;">采访、产品发布和报道。</p>
+                    <a href="mailto:press@neo-smith.ai" style="font-size:14px;font-weight:600;color:var(--primary);">press@neo-smith.ai</a>
+                </div>
+
+                <div style="background:var(--bg-section);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;">
+                    <div style="font-weight:700;font-size:15px;color:var(--text-dark);margin-bottom:8px;">总部</div>
+                    <p style="font-size:14px;color:var(--text-muted);line-height:1.7;">
+                        Neo-Smith Inc.<br>
+                        548 Market Street, Suite 32000<br>
+                        San Francisco, CA 94104<br>
+                        United States
+                    </p>
+                </div>
+
+                <div style="background:var(--bg-section);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;">
+                    <div style="font-weight:700;font-size:15px;color:var(--text-dark);margin-bottom:12px;">关注我们</div>
+                    <div style="display:flex;gap:16px;">
+                        <a href="#" style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-mid);font-weight:500;">Twitter / X</a>
+                        <a href="#" style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-mid);font-weight:500;">LinkedIn</a>
+                        <a href="#" style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-mid);font-weight:500;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer"><div class="footer-inner"><div class="footer-brand"><a href="index.html" class="nav-logo" style="color:rgba(255,255,255,.9);"><div class="nav-logo-grid"><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div><div class="nav-logo-cell"></div></div>Neo-Smith</a><p>全球最先进的人工智能超级智能体平台。</p></div><div class="footer-col"><h4>产品</h4><ul><li><a href="product.html">功能</a></li><li><a href="pricing.html">定价</a></li><li><a href="demo.html">演示</a></li></ul></div><div class="footer-col"><h4>公司</h4><ul><li><a href="about.html">关于</a></li><li><a href="#">博客</a></li><li><a href="contact.html">联系</a></li></ul></div><div class="footer-col"><h4>法律</h4><ul><li><a href="#">隐私</a></li><li><a href="#">条款</a></li><li><a href="#">安全</a></li></ul></div></div><div class="footer-bottom"><span>2026 Neo-Smith Inc.</span><div class="footer-bottom-links"><a href="#">Twitter</a><a href="#">LinkedIn</a></div></div></footer>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20);});
+document.getElementById('navToggle').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('open');});
+
+function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = '发送中...';
+    btn.disabled = true;
+    setTimeout(() => {
+        document.querySelector('form').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+    }, 1200);
+}
+</script>
+</body>
+</html>

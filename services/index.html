@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服务详情 - Neo-Smith 超脑智能</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-link {
+            color: #5f6368;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #0D3B10;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header a {
+            color: #202124;
+            text-decoration: none;
+            font-size: 13px;
+            transition: opacity 0.2s;
+        }
+
+        .header a:hover {
+            text-decoration: underline;
+        }
+
+        .sign-in-btn {
+            background: #0D3B10;
+            color: white !important;
+            padding: 9px 23px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+        }
+
+        .sign-in-btn:hover {
+            background: #1B5E20;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Logo Container */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* Matrix Grid */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+        }
+
+        .matrix-cell {
+            border-radius: 4px;
+            animation: cellPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes cellPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .matrix-cell:nth-child(1) { background: linear-gradient(145deg, #0D3B10 0%, #1B5E20 100%); animation-delay: 0s; }
+        .matrix-cell:nth-child(2) { background: linear-gradient(145deg, #1B5E20 0%, #2E7D32 100%); animation-delay: 0.1s; }
+        .matrix-cell:nth-child(3) { background: linear-gradient(145deg, #2E7D32 0%, #388E3C 100%); animation-delay: 0.2s; }
+        .matrix-cell:nth-child(4) { background: linear-gradient(145deg, #1B5E20 0%, #2E7D32 100%); animation-delay: 0.15s; }
+        .matrix-cell:nth-child(5) { background: linear-gradient(145deg, #0D3B10 0%, #1B5E20 100%); animation-delay: 0.05s; }
+        .matrix-cell:nth-child(6) { background: linear-gradient(145deg, #2E7D32 0%, #388E3C 100%); animation-delay: 0.25s; }
+        .matrix-cell:nth-child(7) { background: linear-gradient(145deg, #388E3C 0%, #43A047 100%); animation-delay: 0.3s; }
+        .matrix-cell:nth-child(8) { background: linear-gradient(145deg, #1B5E20 0%, #2E7D32 100%); animation-delay: 0.35s; }
+        .matrix-cell:nth-child(9) { background: linear-gradient(145deg, #0D3B10 0%, #1B5E20 100%); animation-delay: 0.4s; }
+
+        .brand-text {
+            font-family: 'Arial Black', Arial, sans-serif;
+            font-weight: 900;
+            font-size: 24px;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #0D3B10 0%, #1B5E20 50%, #0D3B10 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title h1 {
+            font-size: 36px;
+            font-weight: 600;
+            color: #202124;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            font-size: 16px;
+            color: #5f6368;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            border: 1px solid #e8eaed;
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            border-color: #0D3B10;
+            box-shadow: 0 4px 20px rgba(13, 59, 16, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(13,59,16,0.1), rgba(56,142,60,0.1));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #202124;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: #5f6368;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-features li {
+            font-size: 13px;
+            color: #5f6368;
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .service-features li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: #0D3B10;
+            border-radius: 50%;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(13,59,16,0.05), rgba(56,142,60,0.05));
+            border-radius: 16px;
+        }
+
+        .cta-section h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #202124;
+            margin-bottom: 10px;
+        }
+
+        .cta-section p {
+            font-size: 14px;
+            color: #5f6368;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #0D3B10;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #1B5E20;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: #f2f2f2;
+            margin-top: auto;
+        }
+
+        .footer-country {
+            padding: 15px 30px;
+            border-bottom: 1px solid #dadce0;
+            font-size: 15px;
+            color: #70757a;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #70757a;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 0 10px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #202124;
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(13, 59, 16, 0.06);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title h1 {
+                font-size: 28px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <a href="../capabilities.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                返回能力页
+            </a>
+        </div>
+        <div class="header-right">
+            <a href="../index.html">首页</a>
+            <a href="mailto:contact@neo-smith.ai">联系我们</a>
+            <a href="#" class="sign-in-btn">Sign in</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Logo -->
+        <div class="logo-container">
+            <div class="matrix-grid">
+                <div class="matrix-cell"></div>
+                <div class="matrix-cell"></div>
+                <div class="matrix-cell"></div>
+                <div class="matrix-cell"></div>
+                <div class="matrix-cell"></div>
+                <div class="matrix-cell"></div>
+                <div class="matrix-cell"></div>
+                <div class="matrix-cell"></div>
+                <div class="matrix-cell"></div>
+            </div>
+            <div class="brand-text">NEO-SMITH</div>
+        </div>
+
+        <!-- Page Title -->
+        <div class="page-title">
+            <h1>服务详情</h1>
+            <p>模块化服务能力，按需组合，灵活应对各类业务场景</p>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>品牌设计</h3>
+                <p>从Logo设计到完整的视觉识别系统，打造独特的品牌形象</p>
+                <ul class="service-features">
+                    <li>Logo设计与优化</li>
+                    <li>VI视觉识别系统</li>
+                    <li>品牌策略咨询</li>
+                    <li>营销物料设计</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>移动应用</h3>
+                <p>iOS与Android原生应用开发，跨平台解决方案</p>
+                <ul class="service-features">
+                    <li>iOS原生应用开发</li>
+                    <li>Android原生应用开发</li>
+                    <li>Flutter跨平台开发</li>
+                    <li>React Native解决方案</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Web开发</h3>
+                <p>响应式网站、Web应用、企业级系统开发</p>
+                <ul class="service-features">
+                    <li>企业官网建设</li>
+                    <li>电商平台开发</li>
+                    <li>SaaS系统构建</li>
+                    <li>后台管理系统</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🤖</div>
+                <h3>AI集成</h3>
+                <p>智能客服、数据分析、自动化流程等AI能力集成</p>
+                <ul class="service-features">
+                    <li>智能客服系统</li>
+                    <li>自然语言处理</li>
+                    <li>计算机视觉应用</li>
+                    <li>预测性分析</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h3>数据分析</h3>
+                <p>商业智能、数据可视化、决策支持系统</p>
+                <ul class="service-features">
+                    <li>数据仓库建设</li>
+                    <li>BI报表系统</li>
+                    <li>实时数据监控</li>
+                    <li>预测模型构建</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎬</div>
+                <h3>视频制作</h3>
+                <p>宣传片、动画、短视频内容制作</p>
+                <ul class="service-features">
+                    <li>企业宣传片</li>
+                    <li>产品演示动画</li>
+                    <li>短视频内容</li>
+                    <li>直播技术支持</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📄</div>
+                <h3>文档生成</h3>
+                <p>专业报告、白皮书、技术文档撰写与设计</p>
+                <ul class="service-features">
+                    <li>行业研究报告</li>
+                    <li>技术白皮书</li>
+                    <li>产品手册设计</li>
+                    <li>提案与标书</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>技术咨询</h3>
+                <p>架构设计、技术选型、数字化转型咨询</p>
+                <ul class="service-features">
+                    <li>系统架构设计</li>
+                    <li>技术选型评估</li>
+                    <li>数字化转型规划</li>
+                    <li>性能优化方案</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>准备好开始了吗？</h2>
+            <p>联系我们的团队，获取定制化的智能解决方案</p>
+            <a href="mailto:contact@neo-smith.ai" class="cta-button">立即咨询</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-country">Global</div>
+        <div class="footer-links">
+            <div>
+                <a href="../index.html">首页</a>
+                <a href="../capabilities.html">核心能力</a>
+                <a href="#">服务详情</a>
+            </div>
+            <div>
+                <a href="#">隐私政策</a>
+                <a href="#">服务条款</a>
+                <a href="#">联系我们</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['rgba(13, 59, 16, 0.06)', 'rgba(27, 94, 32, 0.04)', 'rgba(46, 125, 50, 0.03)'];
+        
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.width = (4 + Math.random() * 4) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
